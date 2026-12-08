@@ -26,11 +26,11 @@ The INT8 drafter gives small, acceptable improvements over the BF16 one: it is 3
 
 ## Who it is for
 
-Recommended for Intel Arc Pro B70 users with the kit [github.com/Lumnus/b70-flash-next](https://github.com/Lumnus/b70-flash-next), together with [Lumnus/Qwen3.8-Flash-Next-W4A8-AutoRound](https://huggingface.co/Lumnus/Qwen3.8-Flash-Next-W4A8-AutoRound). Useful on other INT8-capable GPUs (Intel, AMD, NVIDIA Ampere and newer) with any engine that supports DFlash2.
+Recommended for Intel Arc Pro B70 users with the kit [github.com/Lumnus/b70-flash-next](https://github.com/Lumnus/b70-flash-next/tree/b70.8-rc2) (branch `b70.8-rc2`, which carries the release presets), together with [Lumnus/Qwen3.8-Flash-Next-W4A8-AutoRound](https://huggingface.co/Lumnus/Qwen3.8-Flash-Next-W4A8-AutoRound). Useful on other INT8-capable GPUs (Intel, AMD, NVIDIA Ampere and newer) with any engine that supports DFlash2.
 
 ## Quick start
 
-The kit's INT8 presets (`qfn4-l35d8d-8`, `qfn2-l35d8d-8`) use it. Generic path, 7 draft tokens, draft tensor parallel equal to the target's:
+The INT8 presets on the kit's `b70.8-rc2` branch (`qfn4-l35d8d-8`, `qfn2-l35d8d-8`) use it. Generic path, 7 draft tokens, draft tensor parallel equal to the target's:
 
 ```bash
 vllm serve <target> --speculative-config '{"method":"dflash","model":"Lumnus/Qwen3.8-Flash-Next-DFlash2-INT8","num_speculative_tokens":7,"draft_tensor_parallel_size":<cards>}'
